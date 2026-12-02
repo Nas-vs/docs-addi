@@ -38,6 +38,8 @@ La evaluación de gobernanza de IA de 29 preguntas, **en porcentaje**.
 * Cada acción del [plan de gobierno de IA](../gobierno-ti/plan-gobierno-ia.md) (GIA-01 a GIA-16) y S-07 sube un escalón (0 → 25 → 50 → 100 %) las preguntas que cubre, en la evaluación trimestral en que ya cerró.
 * Debajo del abanico, la tabla **Acciones que mueven la evaluación** muestra cada acción, su responsable, cuándo cierra y qué preguntas sube. Las del líder de Machine Learning se resaltan.
 
+<figure><img src="../.gitbook/assets/simulador-ia.png" alt="Simulador en la vista IA · ISO 42001 con la tabla de acciones GIA que mueven la evaluación"><figcaption><p>Cada acción GIA con su responsable, su fecha de cierre y las preguntas que sube</p></figcaption></figure>
+
 {% hint style="info" %}
 Con el plan completo la evaluación llega a **61,2 %**: Avanzado por muy poco, y solo si se aprueba **GIA-16** (aviso de decisión automatizada, propuesta del equipo). Sin GIA-16 se queda en Intermedio alto.
 {% endhint %}
@@ -81,6 +83,8 @@ Resume la respuesta, por ejemplo: *"En mar 2029, la madurez de datos llega a 3,2
 {% endstep %}
 {% endstepper %}
 
+<figure><img src="../.gitbook/assets/simulador-abanico.png" alt="Simulador en la vista Datos · DMMA con la fecha de lectura, la frase de resultado y los tres indicadores"><figcaption><p>Lectura en marzo de 2029: la DMMA llega a 3,23 en 10 de cada 10 futuros</p></figcaption></figure>
+
 ## El abanico
 
 La gráfica principal muestra todos los futuros a la vez:
@@ -93,8 +97,6 @@ La gráfica principal muestra todos los futuros a la vez:
 | **Línea ámbar punteada** | El umbral del nivel 3, Definido (2,5) |
 | **Escalones verdes punteados** | Solo en DMMA: la *meta escalonada #19*, es decir, la trayectoria comprometida del indicador 19 por fecha |
 | **Línea vertical** | La fecha de lectura que elegiste |
-
-<figure><img src="../.gitbook/assets/simulador-abanico.png" alt="Abanico del simulador DMMA con la línea más probable, la banda de futuros, la meta y la meta escalonada"><figcaption><p>Con los supuestos calibrados la banda es casi una línea: el plan llega a la meta en todos los futuros</p></figcaption></figure>
 
 ## Prueba de estrés
 

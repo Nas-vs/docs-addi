@@ -66,6 +66,8 @@ La meta del BSC es **Intermedio en septiembre de 2028**. Avanzado se alcanza por
 
 ## Dónde se ve
 
+<figure><img src="../.gitbook/assets/ia-gobernar.png" alt="Pestaña IA, bloque Gobernar: gobernanza de IA al corte, pilares más bajos y trayectoria"><figcaption><p>Pestaña IA → Gobernar: la evaluación al corte, los pilares más bajos y la dependencia de GIA-16</p></figcaption></figure>
+
 * **Pestaña IA → Gobernar:** trayectoria de la evaluación, pilares, indicador AIA y las acciones que la suben.
 * **Simulador → IA · ISO 42001:** abanico de futuros, tabla de acciones con sus preguntas y prueba de estrés. Ver [Simulador de metas](../uso/simulador.md).
 * **General → Para ti**, con el perfil CRO.

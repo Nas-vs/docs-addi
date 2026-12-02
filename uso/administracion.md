@@ -6,6 +6,8 @@ description: "El panel de administración: reloj, n8n, aprobadores, usuarios y a
 
 **Administración** solo la ven los usuarios con rol admin. Se abre desde el **menú del perfil** (tu nombre, arriba a la derecha); ya no es una pestaña de la barra.
 
+<figure><img src="../.gitbook/assets/menu-perfil.png" alt="Menú del perfil abierto con las opciones Administración, Cambiar contraseña y Cerrar sesión"><figcaption><p>El menú del perfil: Administración solo aparece para los administradores</p></figcaption></figure>
+
 ## Reloj de la demo
 
 | Botón | Qué hace |
