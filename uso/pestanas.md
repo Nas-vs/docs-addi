@@ -12,7 +12,7 @@ Siempre visible, arriba de todo:
 * **Filtros** por perspectiva del BSC y por tipo de dato (Real, Estimado, Simulado).
 * **Exportar:** arma un PDF con las pestañas que elijas (ver [Lectura de las pantallas y exportar](lectura-y-exportar.md)).
 * **Franja de estado:** el **selector de corte** (una sola fecha para toda la pantalla: hoy, escenario o un mes hasta dic 2030), la vigencia de los datos y los contadores de indicadores en verde, amarillo y rojo.
-* **Modo claro u oscuro:** el botón de sol o luna. Si nunca lo has tocado, el tablero sigue la preferencia de tu sistema; la exportación a PDF siempre sale en claro.
+* **Modo claro u oscuro:** el botón de sol o luna. Si nunca lo has tocado, el tablero sigue la preferencia de tu sistema; la exportación a PDF siempre sale en claro (ver la captura de modo oscuro más abajo).
 * **Menú del perfil** (tu nombre, a la derecha): **Administración** si eres admin, **Cambiar contraseña** y **Cerrar sesión**.
 * **Mis aprobaciones**, si apruebas algún dominio, con el número de cambios que esperan tu decisión.
 * Para administradores: los botones **Avanzar un mes** y **Reiniciar**, y el estado de la conexión con n8n.
@@ -26,6 +26,8 @@ Al hacer clic en cualquier indicador se abre su **ficha** en un panel lateral: d
 {% hint style="info" %}
 Cada pantalla se lee en dos niveles: lo crítico afuera y una tarjeta que despliega el resto. Qué abre de entrada depende de tu perfil. Ver [Lectura de las pantallas y exportar](lectura-y-exportar.md).
 {% endhint %}
+
+<figure><img src="../.gitbook/assets/modo-oscuro.png" alt="Pestaña General del tablero en modo oscuro"><figcaption><p>El mismo tablero en modo oscuro: los colores de semáforos y gráficas se ajustan al tema</p></figcaption></figure>
 
 ## Las pestañas
 
@@ -55,7 +57,7 @@ El **resumen ejecutivo** para el CIO:
 * **Hoja de ruta DMMA** con el calendario maestro del plan.
 * Indicadores de datos (incluidos GD1 a GD6) y reportes a la SFC que cuadran.
 
-<figure><img src="../.gitbook/assets/datos-dmma.png" alt="Trayectoria de la madurez DMMA hacia la meta 3,23"><figcaption><p>Línea base 1,57 (nov 2026) y meta 3,23 en marzo de 2029</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/datos-dmma.png" alt="Pestaña Datos: bloque Gobierno de datos con la madurez DMMA al corte y las mayores brechas ponderadas"><figcaption><p>Gobierno de datos: DMMA al corte frente a su meta y las áreas con mayor brecha</p></figcaption></figure>
 
 Fuente de la línea base: [Evaluaciones de datos e IA](../gobierno-ti/evaluaciones-datos-ia.md).
 {% endtab %}
@@ -93,7 +95,7 @@ Organizada con las funciones del **NIST AI RMF 1.0**:
 
 Al hacer clic en un objetivo se ve su detalle: indicadores, acciones del plan y riesgos ligados.
 
-<figure><img src="../.gitbook/assets/cobit-mapa.png" alt="Mapa de los 40 objetivos COBIT coloreados por nivel de capacidad"><figcaption><p>Color = nivel de capacidad; letras = evidencia [V], [I] o [NV]</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/cobit-mapa.png" alt="Pestaña COBIT: cifras clave y mayores brechas por dominio"><figcaption><p>Cifras clave de COBIT: nivel medio 2,16, objetivos en nivel 1, autoevaluación y cambios por aprobar</p></figcaption></figure>
 {% endtab %}
 
 {% tab title="Simulador" %}

@@ -36,6 +36,8 @@ Todos ven **la misma información**. El perfil solo decide qué bloques abren de
 | Lector · jurado | Lector | Recorrido completo: BSC → COBIT → plan |
 | Administración | Admin | Reloj simulado y automatización |
 
+<figure><img src="../.gitbook/assets/para-ti-cro.png" alt="Franja Para ti del perfil Chief Risk Officer en la pestaña General"><figcaption><p>Franja «Para ti» del CRO: indicadores de IA en rojo, alertas anticipadas, acciones GIA terminadas y nivel de gobernanza</p></figcaption></figure>
+
 ## Paneles de detalle
 
 Se abren a la derecha sin salir de la pestaña. La dirección cambia, así que el enlace se puede compartir.
