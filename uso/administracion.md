@@ -4,7 +4,7 @@ description: "El panel de administración: reloj, n8n, aprobadores, usuarios y a
 
 # Administración
 
-La pestaña **Administración** solo la ven los usuarios con rol admin.
+**Administración** solo la ven los usuarios con rol admin. Se abre desde el **menú del perfil** (tu nombre, arriba a la derecha); ya no es una pestaña de la barra.
 
 ## Reloj de la demo
 

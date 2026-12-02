@@ -33,6 +33,10 @@ description: Términos de gobierno de TI y de infraestructura usados en esta doc
 | **P10 / P50 / P90** | Valores bajo los que cae el 10 %, el 50 % (más probable) y el 90 % de los futuros. La banda P10–P90 contiene 8 de cada 10 |
 | **Prueba de estrés** | Cambiar los supuestos del plan para ver qué pasa si las acciones no terminan o se atrasan |
 | **Pérdida esperada** | Puntos del índice que se pierden en promedio porque una acción se atrasa o no termina |
+| **GIA-01 a GIA-16** | Acciones del plan de gobierno de IA del scoring (documento V1.0). GIA-16 es una propuesta del equipo |
+| **AIA** | Mitigación de la evaluación de impacto algorítmico del scoring (cuestionario del Gobierno de Canadá) |
+| **ISO 42001** | Norma de sistema de gestión de IA. Da nombre al modo IA del simulador |
+| **CRO** | Chief Risk Officer: dueño del scoring y presidente de su instancia de gobierno |
 | **MASE** | Error de un pronóstico comparado con repetir el último valor. Menor que 1: el método sirve |
 | **Probabilidad de rojo en 3 meses** | Parte de los futuros en que el indicador cae en rojo en algún mes de los próximos tres (alerta anticipada) |
 

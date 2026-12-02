@@ -27,7 +27,7 @@ Todo el tablero exige **iniciar sesión**. Cada usuario tiene uno o varios roles
 
 ## Usuarios de la demostración
 
-El comando `crear-usuarios-demo` crea un aprobador por dominio y un lector:
+El comando `crear-usuarios-demo` crea un aprobador por dominio, un lector y el Chief Risk Officer:
 
 | Correo | Rol | Dominio |
 | --- | --- | --- |
@@ -37,6 +37,11 @@ El comando `crear-usuarios-demo` crea un aprobador por dominio y un lector:
 | `dss@addi.demo` | Aprobador | DSS |
 | `mea@addi.demo` | Aprobador | MEA (y suplente de EDM) |
 | `lector@addi.demo` | Lector | — |
+| `cro@addi.demo` | Lector | — (preside la instancia de gobierno del scoring; ve su franja «Para ti» de IA) |
+
+{% hint style="info" %}
+El CRO entra como **lector**: su instancia decide sobre el modelo de scoring y sus reglas de corte, no sobre niveles COBIT. Si ya habías creado los usuarios de la demo, vuelve a correr `crear-usuarios-demo`: solo crea los que faltan.
+{% endhint %}
 
 {% hint style="info" %}
 Las direcciones `@addi.demo` no existen. Para que lleguen los correos, cámbialas por correos reales en **Administración → Usuarios**.

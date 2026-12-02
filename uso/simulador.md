@@ -1,6 +1,6 @@
 ---
 description: >-
-  Cómo leer el simulador de metas: las tres vistas, el abanico de futuros, los
+  Cómo leer el simulador de metas: las cuatro vistas, el abanico de futuros, los
   indicadores y la prueba de estrés.
 ---
 
@@ -12,7 +12,7 @@ El simulador responde una pregunta: **¿llegamos a la meta con el plan que tenem
 Todo lo que muestra el simulador lleva la etiqueta **Simulado**. Son proyecciones del plan, no datos de Addi.
 {% endhint %}
 
-## Las tres vistas
+## Las cuatro vistas
 
 {% tabs %}
 {% tab title="Datos · DMMA" %}
@@ -28,6 +28,19 @@ Promedio de capacidad de los procesos COBIT evaluados.
 
 * Meta: **2,92** en **diciembre de 2030**.
 * Un proceso sube un nivel por cada acción ligada que se cierra, sin pasar de su nivel objetivo.
+{% endtab %}
+
+{% tab title="IA · ISO 42001" %}
+La evaluación de gobernanza de IA de 29 preguntas, **en porcentaje**.
+
+* Línea base: **37,1 %** (Básico) en la evaluación del 29 de noviembre de 2026.
+* Meta del BSC: **Intermedio (41 %)** en **septiembre de 2028**. La línea punteada marca **Avanzado (61 %)**.
+* Cada acción del [plan de gobierno de IA](../gobierno-ti/plan-gobierno-ia.md) (GIA-01 a GIA-16) y S-07 sube un escalón (0 → 25 → 50 → 100 %) las preguntas que cubre, en la evaluación trimestral en que ya cerró.
+* Debajo del abanico, la tabla **Acciones que mueven la evaluación** muestra cada acción, su responsable, cuándo cierra y qué preguntas sube. Las del líder de Machine Learning se resaltan.
+
+{% hint style="info" %}
+Con el plan completo la evaluación llega a **61,2 %**: Avanzado por muy poco, y solo si se aprueba **GIA-16** (aviso de decisión automatizada, propuesta del equipo). Sin GIA-16 se queda en Intermedio alto.
+{% endhint %}
 {% endtab %}
 
 {% tab title="Pronóstico por indicador" %}
@@ -81,6 +94,8 @@ La gráfica principal muestra todos los futuros a la vez:
 | **Escalones verdes punteados** | Solo en DMMA: la *meta escalonada #19*, es decir, la trayectoria comprometida del indicador 19 por fecha |
 | **Línea vertical** | La fecha de lectura que elegiste |
 
+<figure><img src="../.gitbook/assets/simulador-abanico.png" alt="Abanico del simulador DMMA con la línea más probable, la banda de futuros, la meta y la meta escalonada"><figcaption><p>Con los supuestos calibrados la banda es casi una línea: el plan llega a la meta en todos los futuros</p></figcaption></figure>
+
 ## Prueba de estrés
 
 Los supuestos vienen calibrados con `plan_seguimiento`. Se mueven **solo** para ver qué pasa si el plan no se cumple.
@@ -89,11 +104,14 @@ Los supuestos vienen calibrados con `plan_seguimiento`. Se mueven **solo** para 
 | --- | --- | --- |
 | Probabilidad de que cada acción termine | 100 % | Con menos, algunas acciones nunca cierran en ciertos futuros |
 | Variabilidad de los retrasos (σ) | 0,028 | El desvío entre el avance real y el planeado. Más alto, más atrasos |
-| Incluir las acciones nuevas de la propuesta | Sí | Sin ellas la meta no es alcanzable |
+| Incluir las acciones nuevas de la propuesta | Sí | Sin ellas la meta no es alcanzable. En el modo IA esta casilla es GIA-16 |
+| El líder de Machine Learning se atrasa 4 meses | No | Solo en el modo IA. Esa persona tiene 7 de las 15 acciones del plan de gobierno de IA (riesgo R9; su respaldo entra en N-01) |
 
 Cuando cambias un supuesto, aparece *(prueba de estrés activa)* y el botón **Volver a los supuestos calibrados**.
 
 La tabla **Qué acciones ponen en riesgo la meta** ordena las acciones por **pérdida esperada**: los puntos del índice que se pierden en promedio en la fecha elegida porque esa acción se atrasa o no termina. Al hacer clic se abre la acción.
+
+<figure><img src="../.gitbook/assets/simulador-estres.png" alt="Prueba de estrés del simulador con los supuestos modificados y la tabla de acciones que ponen en riesgo la meta"><figcaption><p>Prueba de estrés: 70 % de acciones terminadas y σ 0,25</p></figcaption></figure>
 
 {% hint style="warning" %}
 Ejemplo con DMMA, 70 % de acciones terminadas y σ 0,25: la probabilidad de llegar a 3,23 en marzo de 2029 baja a 0,4 %. Las acciones que más restan son S-05 (plataforma común de datos, −0,342) y G-02 (Golden Record de cliente y comercio, −0,096).

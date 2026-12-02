@@ -33,11 +33,12 @@ Las preguntas se agrupan en cinco pilares:
 | Regulación UE · AI Act | 4, 24 |
 | Marco nacional · CONPES 4144 | 27, 28, 29 |
 
-* Cada acción del plan sube sus preguntas **un escalón** (0 → 25 → 50 → 100 %). S-06 sube las preguntas 1, 2, 6 y 21, y S-07 las preguntas 8 y 12.
+* Lo que sube la evaluación es el [plan de gobierno de IA del scoring](plan-gobierno-ia.md) (GIA-01 a GIA-16, que reemplaza a S-06) y S-07. Cada acción sube sus preguntas **un escalón** (0 → 25 → 50 → 100 %).
+* El puntaje global del informe dice 38,3 % y 38,8 %, y habla de 30 preguntas. La tabla del mismo informe trae 29 preguntas y su promedio es **37,07 %**. El tablero usa ese 37,07 % (1,85 de 5).
 * La pestaña IA organiza sus indicadores con las funciones del **NIST AI RMF 1.0**: Gobernar, Mapear, Medir y Gestionar.
 
 {% hint style="warning" %}
-**Por confirmar con el equipo:** la agrupación por pilar es aproximada (el informe solo trae la gráfica por pilar), las preguntas que sube cada acción son un supuesto, y las equivalencias entre los códigos PETI y las acciones del plan (IT00x ↔ S-xx) están pendientes.
+**Por confirmar con el equipo:** la agrupación por pilar es aproximada (el informe solo trae la gráfica por pilar y no la reproduce exacta), las preguntas que sube cada acción GIA son un supuesto, y las equivalencias entre los códigos PETI y las acciones del plan (IT00x ↔ S-xx) están pendientes.
 {% endhint %}
 
 ## Dónde vive en el código
@@ -45,7 +46,7 @@ Las preguntas se agrupan en cinco pilares:
 | Pieza | Ubicación |
 | --- | --- |
 | Extracción de las fuentes | `generador/extraer_evaluaciones.py` → `generador/evaluaciones.json` |
-| Vínculos con el plan | `generador/catalogo.py` (`DMMA_ACCION`, `DMMA_HUERFANOS`, `IA_ACCION`, `IA_PILARES`, `NIST`) |
+| Vínculos con el plan | `generador/catalogo.py` (`DMMA_ACCION`, `DMMA_HUERFANOS`, `ACCIONES_IA`, `IA_ACCION`, `IA_PILARES`, `NIST`) |
 | Tablas | `evaluaciones` (cada criterio o pregunta), `criterio_iniciativa` (criterio → acción del plan), `metas_trayectoria` (meta de un indicador desde una fecha) |
 
 Igual que con los diagnósticos COBIT, el generador solo lee el JSON. Así la CI no necesita `openpyxl` ni `pdftotext`.

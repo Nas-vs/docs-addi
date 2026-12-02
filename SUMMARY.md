@@ -16,6 +16,7 @@
 * [Etiquetas de datos](gobierno-ti/etiquetas-de-datos.md)
 * [Flujo de propuestas COBIT](gobierno-ti/flujo-de-propuestas.md)
 * [Evaluaciones de datos e IA](gobierno-ti/evaluaciones-datos-ia.md)
+* [Plan de gobierno de IA del scoring](gobierno-ti/plan-gobierno-ia.md)
 * [Pronóstico de indicadores](gobierno-ti/pronostico.md)
 
 ## Uso del tablero
