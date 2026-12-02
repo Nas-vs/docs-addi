@@ -12,9 +12,9 @@ En el repositorio de código: **Actions → Deploy → Run workflow → rama `ma
 
 El workflow tiene dos trabajos:
 
-| Trabajo | Qué hace |
-| --- | --- |
-| **imagenes** | Construye las imágenes de la API y de la interfaz y las publica en GHCR |
+| Trabajo       | Qué hace                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **imagenes**  | Construye las imágenes de la API y de la interfaz y las publica en GHCR                                                        |
 | **desplegar** | Entra a la EC2, copia la configuración de Docker, descarga las imágenes, las arranca, aplica las migraciones y carga los datos |
 
 Tarda unos 2 o 3 minutos.
@@ -53,14 +53,14 @@ docker compose exec api python -m app.cli crear-usuarios-demo
 {% endcode %}
 
 * `crear-admin` crea tu usuario administrador. El correo es tu usuario para iniciar sesión.
-* `crear-usuarios-demo` crea un aprobador por dominio COBIT y un lector (ver [Roles y permisos](../uso/roles-y-permisos.md)).
+* `crear-usuarios-demo` crea un aprobador por dominio COBIT y un lector (ver [Roles y permisos](../uso-del-tablero/roles-y-permisos.md)).
 
 ## Comprueba el sitio
 
-| Dirección | Debe |
-| --- | --- |
-| `https://addi-ti.duckdns.org/api/v1/salud` | Responder ok |
-| `https://addi-ti.duckdns.org` | Mostrar el login con el candado de HTTPS |
+| Dirección                                  | Debe                                     |
+| ------------------------------------------ | ---------------------------------------- |
+| `https://addi-ti.duckdns.org/api/v1/salud` | Responder ok                             |
+| `https://addi-ti.duckdns.org`              | Mostrar el login con el candado de HTTPS |
 
 Entra como admin y cambia tu contraseña en **Cuenta**.
 

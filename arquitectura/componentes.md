@@ -1,17 +1,19 @@
 ---
-description: Qué hace cada pieza del sistema, dónde está en el repositorio y cuánta memoria tiene.
+description: >-
+  Qué hace cada pieza del sistema, dónde está en el repositorio y cuánta memoria
+  tiene.
 ---
 
 # Componentes
 
 ## Contenedores en el servidor
 
-| Contenedor | Imagen | Memoria | Expuesto | Función |
-| --- | --- | --- | --- | --- |
-| `web` | `ghcr.io/…/web` (Caddy + React compilado) | 64 MB | Puertos 80 y 443 | Sirve la interfaz, saca el certificado HTTPS y hace de proxy hacia la API |
-| `api` | `ghcr.io/…/api` (Python 3.12) | 256 MB | No (solo red interna) | Login, roles, aprobaciones, reloj, auditoría |
-| `postgres` | `postgres:16-alpine` | 256 MB | No | Bases `addi` y `n8n` |
-| `n8n` | `n8nio/n8n` | 384 MB | Solo `127.0.0.1:5678` (por túnel SSH) | Cron mensual y envío de correos |
+| Contenedor | Imagen                                    | Memoria | Expuesto                              | Función                                                                   |
+| ---------- | ----------------------------------------- | ------- | ------------------------------------- | ------------------------------------------------------------------------- |
+| `web`      | `ghcr.io/…/web` (Caddy + React compilado) | 64 MB   | Puertos 80 y 443                      | Sirve la interfaz, saca el certificado HTTPS y hace de proxy hacia la API |
+| `api`      | `ghcr.io/…/api` (Python 3.12)             | 256 MB  | No (solo red interna)                 | Login, roles, aprobaciones, reloj, auditoría                              |
+| `postgres` | `postgres:16-alpine`                      | 256 MB  | No                                    | Bases `addi` y `n8n`                                                      |
+| `n8n`      | `n8nio/n8n`                               | 384 MB  | Solo `127.0.0.1:5678` (por túnel SSH) | Cron mensual y envío de correos                                           |
 
 {% hint style="info" %}
 La instancia tiene 1 GB de RAM. Por eso cada contenedor tiene un **límite de memoria** (`mem_limit`) y el servidor tiene **2 GB de swap**.
@@ -56,7 +58,7 @@ infra/       docker-compose.yml · docker-compose.local.yml · Caddyfile · scri
 * Reloj idempotente: un mismo corte no se puede avanzar dos veces aunque lleguen dos peticiones a la vez.
 * Toda decisión y acción de administración queda en la **auditoría**.
 * **Una sola fecha por pantalla:** `GET /tablero?vista=` fija la fecha para toda la consulta (`SET LOCAL addi.vista`), también para el plan y las alertas.
-* **Pronóstico** de los indicadores con `numpy` (`app/pronostico.py`). Se calcula al cargar los datos y se guarda inmutable. Ver [Pronóstico de indicadores](../gobierno-ti/pronostico.md).
+* **Pronóstico** de los indicadores con `numpy` (`app/pronostico.py`). Se calcula al cargar los datos y se guarda inmutable. Ver [Pronóstico de indicadores](../gobierno-de-ti/pronostico.md).
 * **Simulador:** `GET /simulador` entrega los insumos. El Monte Carlo corre en el navegador (`web/src/lib/simulacion.ts`), no en el servidor.
 
 </details>
@@ -70,13 +72,13 @@ infra/       docker-compose.yml · docker-compose.local.yml · Caddyfile · scri
 * Respaldo diario a las 3:30 a. m. con 7 días de retención (ver [Respaldos](../operacion/respaldos.md)).
 * Tablas agregadas en la versión 1.2 del esquema `addi`:
 
-| Tabla | Qué guarda |
-| --- | --- |
-| `evaluaciones` | Criterios DMMA y preguntas de gobernanza de IA, con nivel, objetivo y evidencia |
-| `criterio_iniciativa` | Qué acción del plan sube cada criterio |
-| `metas_trayectoria` | La meta de un indicador desde una fecha (meta escalonada) |
-| `pronostico_modelo` | Método elegido por corte e indicador (inmutable) |
-| `pronosticos` | P10, P50 y P90 por mes hasta dic 2030 (inmutable) |
+| Tabla                 | Qué guarda                                                                      |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `evaluaciones`        | Criterios DMMA y preguntas de gobernanza de IA, con nivel, objetivo y evidencia |
+| `criterio_iniciativa` | Qué acción del plan sube cada criterio                                          |
+| `metas_trayectoria`   | La meta de un indicador desde una fecha (meta escalonada)                       |
+| `pronostico_modelo`   | Método elegido por corte e indicador (inmutable)                                |
+| `pronosticos`         | P10, P50 y P90 por mes hasta dic 2030 (inmutable)                               |
 
 </details>
 
