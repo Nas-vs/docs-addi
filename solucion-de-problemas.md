@@ -158,6 +158,46 @@ docker compose restart web
 
 </details>
 
+<details>
+
+<summary>Olvidé la contraseña del admin o de los usuarios de la demo</summary>
+
+**Causa:** las contraseñas solo se muestran una vez, al crear el usuario. `crear-usuarios-demo` responde *"Ya existían"* y no las vuelve a mostrar.
+
+**Solución:** crea un admin nuevo con otro correo (la contraseña debe tener al menos 10 caracteres; mientras la escribes no se ve nada):
+
+```bash
+docker compose exec api python -m app.cli crear-admin --nombre "Tu nombre" --correo otro@correo.com
+```
+
+Si responde *"Ya existía … no se cambió nada"*, ese correo ya está creado: usa otro. Luego entra con ese admin y en **Administración → Usuarios** pulsa **Restablecer** en cada usuario de la demo (`cto@`, `apo@`, `bai@`, `dss@`, `mea@` y `lector@addi.demo`). Anota las claves nuevas.
+
+</details>
+
+<details>
+
+<summary>El simulador muestra <em>No se pudo leer el simulador</em></summary>
+
+**Causa:** la API no responde o la base no tiene datos de la versión actual.
+
+**Solución:** revisa que la API esté arriba y vuelve a cargar los datos:
+
+```bash
+docker compose exec api python -m app.cli cargar-datos
+```
+
+</details>
+
+<details>
+
+<summary>Error <code>422 vista_invalida</code> al abrir un enlace</summary>
+
+**Causa:** el enlace trae un `?vista=` fuera de rango (antes del corte operativo o después de dic 2030) o mal escrito.
+
+**Solución:** usa `hoy`, `escenario` o un mes `AAAA-MM` dentro del rango, o quita el parámetro de la dirección.
+
+</details>
+
 ## n8n y correos
 
 <details>
@@ -224,6 +264,22 @@ Luego vuelve a correr el workflow Deploy y a crear los usuarios.
 {% hint style="danger" %}
 `down -v` borra todos los datos: decisiones, usuarios y configuración de n8n.
 {% endhint %}
+
+</details>
+
+<details>
+
+<summary><code>cargar-datos</code> tarda varios minutos o el despliegue parece detenido</summary>
+
+**Causa:** desde la versión v1.2 de los parámetros, cargar los datos también calcula los pronósticos de todos los indicadores (3000 simulaciones cada uno). En una instancia de 1 GB tarda más.
+
+**Solución:** espera y sigue el avance en los logs. Al final imprime `Pronósticos: …`.
+
+```bash
+docker compose logs -f api
+```
+
+Si el contenedor se reinicia por falta de memoria, confirma que el swap de 2 GB está activo (`free -h`).
 
 </details>
 

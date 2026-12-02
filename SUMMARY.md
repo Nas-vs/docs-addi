@@ -15,10 +15,14 @@
 * [Semáforos y metas](gobierno-ti/semaforos-y-metas.md)
 * [Etiquetas de datos](gobierno-ti/etiquetas-de-datos.md)
 * [Flujo de propuestas COBIT](gobierno-ti/flujo-de-propuestas.md)
+* [Evaluaciones de datos e IA](gobierno-ti/evaluaciones-datos-ia.md)
+* [Pronóstico de indicadores](gobierno-ti/pronostico.md)
 
 ## Uso del tablero
 
 * [Pestañas del tablero](uso/pestanas.md)
+* [Lectura de las pantallas y exportar](uso/lectura-y-exportar.md)
+* [Simulador de metas](uso/simulador.md)
 * [Roles y permisos](uso/roles-y-permisos.md)
 * [Aprobar o rechazar un cambio](uso/aprobar-un-cambio.md)
 * [Administración](uso/administracion.md)

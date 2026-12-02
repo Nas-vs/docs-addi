@@ -24,11 +24,15 @@ description: Las reglas que no se rompen y por qué el sistema se construyó as�
 | Imágenes construidas en GitHub Actions | `docker build` en la EC2 | Una instancia de 1 GB de RAM se queda sin memoria compilando React. Además, lo que se despliega es exactamente lo que pasó la CI. |
 | Generador con semilla fija y huella | Datos aleatorios en cada ejecución | Cualquiera puede regenerar y obtener exactamente los mismos datos. La CI lo verifica. |
 | Caddy para HTTPS | Nginx + Certbot | Caddy saca y renueva el certificado solo, con menos configuración y menos memoria. |
+| Monte Carlo del simulador en el navegador | Calcular los futuros en la API | La EC2 tiene 1 GB de RAM. En el navegador, mover un supuesto responde al instante y no carga el servidor. La semilla fija mantiene el resultado igual en todos los equipos. |
+| Pronóstico con estadística simple (`numpy`) | Prophet, ARIMA o modelos de machine learning | Cada método se puede explicar en una frase, pesa poco y no hay que compilar nada. Se elige por backtest (MASE) y, si no le gana al último valor, se usa el último valor. |
+| Pronósticos guardados e inmutables | Recalcularlos en cada consulta | Se puede comparar después lo pronosticado con lo que pasó, y la consulta del tablero sigue siendo rápida. |
+| Una sola fecha para toda la pantalla | Cada bloque con su propio corte | Evita mezclar en la misma vista datos de hoy con el plan de 2028. La prueba `test_una_sola_fecha_por_vista` lo verifica. |
 | Editor de n8n por túnel SSH | Editor publicado en internet | El editor puede ejecutar código y guarda las credenciales de correo. Publicarlo sería una puerta de entrada al servidor. |
 
 ## Qué conserva de la versión 1
 
-La lógica de negocio es la de la v1 de Julian: el generador, el esquema `addi`, las funciones SQL (`api_dashboard`, `fn_semaforo`, `fn_proponer_cambios`, `fn_decidir`, `fn_avanzar_corte`…), los dos relojes y el histórico inmutable de niveles. La integración agregó login, aprobación controlada, la interfaz en React y el despliegue.
+La lógica de negocio es la de la v1 de Julian: el generador, el esquema `addi`, las funciones SQL (`api_dashboard`, `fn_semaforo`, `fn_proponer_cambios`, `fn_decidir`, `fn_avanzar_corte`…), los dos relojes y el histórico inmutable de niveles. La integración agregó login, aprobación controlada, la interfaz en React y el despliegue. Después, Julian agregó el gobierno de datos e IA con sus evaluaciones formales, el simulador de metas, el pronóstico de indicadores y la lectura en dos niveles (parámetros v1.2).
 
 {% hint style="info" %}
 El detalle de qué se conservó, qué cambió y qué está por confirmar está en `INTEGRACION.md` del repositorio de código.

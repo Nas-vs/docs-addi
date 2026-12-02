@@ -46,6 +46,10 @@ docker image prune -f                                   # limpia imágenes vieja
 `cargar-datos --si-cambio` solo recarga el esquema `addi` si la versión de parámetros del generador es distinta a la cargada. Si no cambió, los datos, las decisiones y el reloj se conservan.
 {% endhint %}
 
+{% hint style="warning" %}
+Si la versión cambió (por ejemplo, de `v1.1` a `v1.2`), el despliegue **reinicia la demo**: vuelve al corte inicial y recalcula los pronósticos. Puede tardar unos minutos. Revisa que terminó con `docker compose logs -f api`.
+{% endhint %}
+
 ## Volver a una versión anterior
 
 Cada imagen se publica con dos etiquetas: `latest` y el **hash del commit**.

@@ -32,7 +32,10 @@ Todas las rutas empiezan por `/api/v1`. Los errores siempre tienen el mismo form
 {% tab title="Tablero" %}
 | Método | Ruta | Quién | Qué hace |
 | --- | --- | --- | --- |
-| `GET` | `/tablero` | Con sesión | JSON completo del tablero. Responde `503 sin_datos` si la base no tiene datos cargados |
+| `GET` | `/tablero?vista=` | Con sesión | JSON completo del tablero en una sola fecha. Responde `503 sin_datos` si la base no tiene datos cargados |
+| `GET` | `/simulador` | Con sesión | Insumos del simulador de metas (DMMA y COBIT): acciones, metas, trayectorias, semilla y supuestos calibrados. El Monte Carlo corre en el navegador |
+
+El parámetro `vista` acepta `hoy` (corte operativo), `escenario` (corte del plan) o un mes `AAAA-MM` entre el corte operativo y diciembre de 2030. Sin valor se usa `vista_defecto` de la configuración. Cualquier otro valor responde `422 vista_invalida`.
 {% endtab %}
 
 {% tab title="Aprobaciones" %}

@@ -10,11 +10,16 @@ Siempre visible, arriba de todo:
 
 * **Buscador** de indicadores o responsables.
 * **Filtros** por perspectiva del BSC y por tipo de dato (Real, Estimado, Simulado).
-* **Franja de estado:** los dos cortes (operativo y del plan), la vigencia de los datos y los contadores de indicadores en verde, amarillo y rojo.
+* **Exportar:** arma un PDF con las pestañas que elijas (ver [Lectura de las pantallas y exportar](lectura-y-exportar.md)).
+* **Franja de estado:** el **selector de corte** (una sola fecha para toda la pantalla: hoy, escenario o un mes hasta dic 2030), la vigencia de los datos y los contadores de indicadores en verde, amarillo y rojo.
 * Para administradores: los botones **Avanzar un mes** y **Reiniciar**, y el estado de la conexión con n8n.
 
 {% hint style="info" %}
-Al hacer clic en cualquier indicador se abre su **ficha** en un panel lateral: definición, fórmula, responsable, fuente, histórico, meta por año y etiqueta. La dirección de la página cambia (`?ind=…`), así que puedes compartir el enlace directo a esa ficha.
+Al hacer clic en cualquier indicador se abre su **ficha** en un panel lateral: definición, fórmula, responsable, fuente, histórico, meta por año, pronóstico y etiqueta. La dirección de la página cambia (`?ind=…`), así que puedes compartir el enlace directo a esa ficha. Las brechas (área DAMA, pilar de IA, objetivo COBIT, riesgo o acción) tienen su propio panel (`?det=…`).
+{% endhint %}
+
+{% hint style="info" %}
+Cada pantalla se lee en dos niveles: lo crítico afuera y una tarjeta que despliega el resto. Qué abre de entrada depende de tu perfil. Ver [Lectura de las pantallas y exportar](lectura-y-exportar.md).
 {% endhint %}
 
 ## Las pestañas
@@ -23,8 +28,9 @@ Al hacer clic en cualquier indicador se abre su **ficha** en un panel lateral: d
 {% tab title="General" %}
 El **resumen ejecutivo** para el CIO:
 
-* Madurez global de TI y radar por dominio COBIT.
-* Semáforos por perspectiva del BSC.
+* Franja **Para ti** según tu perfil de lectura.
+* **Cómo vamos:** madurez global de TI, radar por dominio COBIT y semáforos por perspectiva del BSC.
+* **Trayectoria hacia las metas** y resumen de gobierno de datos e IA.
 * **Qué requiere una decisión:** alertas con impacto, decisión sugerida, responsable y fecha límite.
 * **Lo más importante por tema:** un resumen de Datos, Seguridad, IA, Plan, Riesgos y Operación.
 {% endtab %}
@@ -39,9 +45,12 @@ El **resumen ejecutivo** para el CIO:
 {% endtab %}
 
 {% tab title="Datos" %}
-* Madurez en el manejo de datos por área.
-* Gobierno de datos: datos críticos con dueño.
-* Reportes a la SFC que cuadran.
+* **Gobierno de datos:** trayectoria de la DMMA hacia 3,23 y madurez por área DAMA.
+* Modelo operativo propuesto y datos críticos.
+* **Hoja de ruta DMMA** con el calendario maestro del plan.
+* Indicadores de datos (incluidos GD1 a GD6) y reportes a la SFC que cuadran.
+
+Fuente de la línea base: [Evaluaciones de datos e IA](../gobierno-ti/evaluaciones-datos-ia.md).
 {% endtab %}
 
 {% tab title="Seguridad" %}
@@ -52,9 +61,12 @@ El **resumen ejecutivo** para el CIO:
 {% endtab %}
 
 {% tab title="IA" %}
-* Modelos de IA en uso (scoring de crédito, antifraude y biometría, asistente LLM).
-* Para cada modelo: **¿puede salir a producción?** Sí, con condiciones o no, según estabilidad, desempeño, correcciones y explicabilidad.
-* Madurez de IA por dimensión e incidentes de IA.
+Organizada con las funciones del **NIST AI RMF 1.0**:
+
+* **Gobernar:** trayectoria de la gobernanza de IA, implementación por pilar y qué acciones la suben.
+* **Mapear:** modelos de IA en uso (scoring de crédito, antifraude y biometría, asistente LLM) y si **pueden salir a producción**.
+* **Medir:** aprobación entre grupos (regla de los cuatro quintos), cambio en los datos del modelo de crédito (PSI) y equidad por segmento sustituto.
+* **Gestionar:** decisiones impugnadas y revisadas por una persona.
 {% endtab %}
 
 {% tab title="Operación" %}
@@ -74,13 +86,21 @@ El **resumen ejecutivo** para el CIO:
 
 Al hacer clic en un objetivo se ve su detalle: indicadores, acciones del plan y riesgos ligados.
 {% endtab %}
+
+{% tab title="Simulador" %}
+* **¿Llegamos a la meta?** Madurez de datos (DMMA) y capacidad COBIT con miles de futuros del plan.
+* Abanico de futuros, probabilidad de llegar a la meta y prueba de estrés.
+* Pronóstico de cada indicador hasta 2030 con su probabilidad de rojo en 3 meses.
+
+Ver [Simulador de metas](simulador.md).
+{% endtab %}
 {% endtabs %}
 
 ## Pestañas según tu rol
 
 | Pestaña | Lector | Aprobador | Admin |
 | --- | :---: | :---: | :---: |
-| General, Estrategia, Datos, Seguridad, IA, Operación, COBIT | ✅ | ✅ | ✅ |
+| General, Estrategia, Datos, Seguridad, IA, Operación, COBIT, Simulador | ✅ | ✅ | ✅ |
 | Mis aprobaciones | — | ✅ | Solo si también es aprobador |
 | Administración | — | — | ✅ |
 | Cuenta (cambiar contraseña) | ✅ | ✅ | ✅ |
