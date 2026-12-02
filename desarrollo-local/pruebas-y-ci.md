@@ -66,7 +66,7 @@ Un Pull Request solo se une cuando **los cuatro trabajos están en verde** y tie
 * Las reglas de permiso: decide el titular, el suplente espera el escalado, un lector no decide aunque sea titular y una propuesta decidida no se vuelve a decidir.
 * Que toda la pantalla quede en **una sola fecha** (`?vista=`), también el plan y las alertas, y que se pueda elegir cualquier mes hasta dic 2030.
 * Que antes de su fecha de compromiso un indicador no salga en verde por su línea base.
-* Que el simulador llegue a las metas con los supuestos calibrados.
+* Que el simulador llegue a las metas con los supuestos calibrados, y que el modo IA traiga las 29 preguntas y las acciones GIA que las mueven (GIA-16 marcada como propuesta).
 * Que los pronósticos se guarden y generen las alertas anticipadas.
 
 ## Qué prueban las pruebas del pronóstico

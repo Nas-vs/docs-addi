@@ -170,7 +170,7 @@ docker compose restart web
 docker compose exec api python -m app.cli crear-admin --nombre "Tu nombre" --correo otro@correo.com
 ```
 
-Si responde *"Ya existía … no se cambió nada"*, ese correo ya está creado: usa otro. Luego entra con ese admin y en **Administración → Usuarios** pulsa **Restablecer** en cada usuario de la demo (`cto@`, `apo@`, `bai@`, `dss@`, `mea@` y `lector@addi.demo`). Anota las claves nuevas.
+Si responde *"Ya existía … no se cambió nada"*, ese correo ya está creado: usa otro. Luego entra con ese admin y en **Administración → Usuarios** pulsa **Restablecer** en cada usuario de la demo (`cto@`, `apo@`, `bai@`, `dss@`, `mea@`, `lector@` y `cro@addi.demo`). Anota las claves nuevas.
 
 </details>
 

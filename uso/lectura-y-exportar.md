@@ -15,6 +15,8 @@ Todas las pestañas siguen el mismo patrón:
 
 Lo que abres o cierras se recuerda en tu navegador, por separado para cada perfil.
 
+<figure><img src="../.gitbook/assets/profundidad.png" alt="Bloque con lo crítico a la izquierda y la tarjeta Ver a profundidad desplegada"><figcaption><p>«Ver a profundidad» despliega el resto del bloque; «Abrir todo» y «Cerrar todo» actúan sobre la pestaña completa</p></figcaption></figure>
+
 {% hint style="info" %}
 Para compartir una vista con bloques ya abiertos, agrega `?abrir=` a la dirección con los ids separados por coma. Por ejemplo, `?abrir=general.resumen,estrategia.mapa`.
 {% endhint %}
@@ -26,10 +28,11 @@ Todos ven **la misma información**. El perfil solo decide qué bloques abren de
 | Perfil | Para quién | En qué se enfoca |
 | --- | --- | --- |
 | CTO · EDM | Titular de EDM | Decisiones pendientes, riesgos fuera del apetito y madurez global |
+| Chief Risk Officer · gobierno de IA | `cro@addi.demo` | Scoring y su instancia de gobierno: equidad, explicación, deriva e incidentes de IA. Su franja **Para ti** muestra indicadores de IA en rojo, alertas anticipadas, acciones GIA terminadas y el nivel de gobernanza |
 | Riesgo de tecnología · APO | Titular de APO | Estrategia, riesgos, seguridad y gestión de datos |
 | Producto · BAI | Titular de BAI | Avance del plan, proyectos y gestión del cambio |
 | Operaciones · DSS | Titular de DSS | Operación, incidentes, continuidad y seguridad operativa |
-| Cumplimiento · MEA | Titular de MEA | Ley 1581, SFC, equidad y control de la IA |
+| Cumplimiento · MEA | Titular de MEA | Ley 1581, SFC y verificación de la política de IA |
 | Lector · jurado | Lector | Recorrido completo: BSC → COBIT → plan |
 | Administración | Admin | Reloj simulado y automatización |
 
@@ -78,9 +81,11 @@ Pulsa **Exportar** en la barra superior.
 {% step %}
 ### Imprime
 
-Se abre una página de impresión con las pestañas una tras otra. Usa **Guardar como PDF** del navegador.
+Se abre una página de impresión con las pestañas una tras otra, siempre en modo claro aunque estés usando el oscuro. Usa **Guardar como PDF** del navegador.
 {% endstep %}
 {% endstepper %}
+
+<figure><img src="../.gitbook/assets/exportar.png" alt="Diálogo de Exportar con la selección de pestañas, nivel y fecha"><figcaption></figcaption></figure>
 
 El resultado **no depende** de qué tarjetas tengas abiertas en pantalla. La página también se puede abrir directo:
 

@@ -13,6 +13,8 @@ Puedes decidir desde el **correo** o directamente desde el **tablero**. En los d
 ### Abre el correo del corte
 
 Llega uno por dominio cuando hay propuestas o alertas. Cada propuesta muestra el objetivo, el nivel actual y el propuesto, la regla que la disparó, la evidencia y la etiqueta del dato.
+
+<figure><img src="../.gitbook/assets/correo-aprobar.png" alt="Correo del corte con una propuesta de cambio de nivel y los botones Aprobar y Rechazar"><figcaption><p>Los botones solo abren el tablero: la decisión se confirma con tu sesión</p></figcaption></figure>
 {% endstep %}
 
 {% step %}
@@ -31,6 +33,8 @@ Si no tienes la sesión abierta, el tablero te la pide y luego te devuelve a la 
 ### Confirma
 
 Revisa la información y confirma. Si vas a rechazar, escribe el **motivo**; es obligatorio.
+
+<figure><img src="../.gitbook/assets/aprobar.png" alt="Pantalla del tablero para confirmar o rechazar una propuesta de cambio de nivel"><figcaption></figcaption></figure>
 {% endstep %}
 {% endstepper %}
 {% endtab %}

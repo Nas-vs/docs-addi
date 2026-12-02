@@ -19,7 +19,7 @@ El generador produce los scripts SQL que cargan la base: el esquema, los datos b
 | `extraer_diagnosticos.py` | Lee los tres Excel de diagnóstico COBIT de `datos/` |
 | `extraer_bsc.py` | Lee la BD del BSC y escribe `bsc.json` (plan, riesgos, metas) |
 | `extraer_evaluaciones.py` | Lee la matriz DMMA y la evaluación de IA de `datos/` y escribe `evaluaciones.json` |
-| `catalogo.py` | Catálogo de indicadores y vínculos con COBIT (`PLAN_VINCULOS`, `RIESGOS_VINCULOS`), con la DMMA (`DMMA_ACCION`) y con la IA (`IA_ACCION`, `IA_PILARES`) |
+| `catalogo.py` | Catálogo de indicadores y vínculos con COBIT (`PLAN_VINCULOS`, `RIESGOS_VINCULOS`), con la DMMA (`DMMA_ACCION`) y con la IA (`ACCIONES_IA`, `IA_ACCION`, `IA_PILARES`) |
 | `parametros.json` | Supuestos y parámetros del modelo, con su `version` |
 | `generar.py` | Genera `db/02` y `db/03` y valida el resultado |
 | `huella.txt` | Huella SHA-256 de lo generado |
@@ -53,7 +53,7 @@ En `parametros.json` (o en `catalogo.py` si es un vínculo con COBIT).
 {% step %}
 ### Sube la versión
 
-Cambia `version` en `parametros.json`. La versión actual es `v1.2`; la siguiente sería `v1.3`.
+Cambia `version` en `parametros.json`. La versión actual es `v1.3`; la siguiente sería `v1.4`.
 {% endstep %}
 
 {% step %}
@@ -68,6 +68,10 @@ git commit -m "feat(datos): <qué cambió y por qué>"
 {% endstepper %}
 
 Al desplegar, el servidor solo recarga los datos si la versión cambió (`cargar-datos --si-cambio`).
+
+{% hint style="danger" %}
+Si cambias el catálogo, el generador o los scripts SQL, **sube la versión aunque los datos medidos no cambien**. Si no, el despliegue dice *"Datos al día"* y no recarga nada: en producción queda el código nuevo con la base vieja. Así pasó con el plan de gobierno de IA, que necesitó la v1.3.
+{% endhint %}
 
 {% hint style="warning" %}
 Subir la versión **reinicia la demo** en el servidor: se recargan los datos y se recalculan los pronósticos, así que la carga tarda más que antes. Avisa al equipo antes de unir a `main`.
